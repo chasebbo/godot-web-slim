@@ -31,7 +31,7 @@ jobs:
           production = "yes"
           threads = "no"
           arch = "wasm32"
-          use_closure_compiler = "yes"
+          use_closure_compiler = "no"
           debug_symbols = "no"
           minizip = "no"
           vulkan = "no"
@@ -60,7 +60,7 @@ jobs:
           module_etcpak_enabled = "yes"
           module_meshoptimizer_enabled = "yes"
           PY
-          cd src && ../venv/bin/scons -j4 progress=no platform=web target=template_release production=yes threads=no use_closure_compiler=yes 2>&1 | tail -60
+          cd src && ../venv/bin/scons -j4 progress=no platform=web target=template_release production=yes threads=no use_closure_compiler=no 2>&1 | tail -60
           ls -la bin
           ls bin/*template_release*.zip
       - name: Attach to release
