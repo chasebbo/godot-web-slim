@@ -60,14 +60,15 @@ jobs:
           module_etcpak_enabled = "yes"
           module_meshoptimizer_enabled = "yes"
           PY
-          cd src && ../venv/bin/scons -j4 progress=no 2>&1 | tail -60
+          cd src && ../venv/bin/scons -j4 progress=no platform=web target=template_release production=yes threads=no use_closure_compiler=yes 2>&1 | tail -60
           ls -la bin
+          ls bin/*template_release*.zip
       - name: Attach to release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
           cd src/bin
-          f=$(ls *.zip | head -1)
+          f=$(ls *template_release*.zip | head -1)
           sha256sum "$f"
           gh release create "build-${{ github.run_number }}" "$f" --repo "$GITHUB_REPOSITORY" --title "build ${{ github.run_number }}" --notes "Slim web export template of Godot 4.7.1-stable (MIT license, godotengine.org)."
